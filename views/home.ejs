@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhagavath geetha</title>
+    <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="title">
+        <h1>BhagavathGeetha</h1>
+        <p>The Song Of God</p>
+        <form name="language" method="get" action="\geeta\language">
+            <select name="language" id="languageselection">
+                <option value="<%= data.language %>"><%= data.language %></option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Gujarathi">Gujarathi</option>
+                <option value="Bengali">Bengali</option>
+            </select>
+            <button  >Translate</button>
+        </form>
+    </div>
+    <div class="container">
+        <div class="sidebox">
+            <div class="slokaimg">
+                <img src="https://www.holy-bhagavad-gita.org/public/images/bg/2.jpg" alt="image">
+            </div>
+        </div>
+        
+        <div class="mainbox">
+            <div class="selection">
+                <form name="chapter" method="get" action="/geeta/<%=data.language %>/chapter">
+                    <select name="chapter" id="chapterselector">
+                        <!-- <option value="1">chapter 1</option> -->
+                        <option value="2">chapter 2</option>
+                        <!-- <option value="3">chapter 3</option>
+                        <option value="4">chapter 4</option>
+                        <option value="5">chapter 5</option>
+                        <option value="6">chapter 6</option>
+                        <option value="7">chapter 7</option>
+                        <option value="8">chapter 8</option> -->
+
+                    </select>
+                    <!-- <button  >Translate</button> -->
+                
+    
+                <!-- <form name="sloka" method="get"> -->
+                    <select name="sloka" id="slokaselection">
+                        <option value="33">sloka <%=data.verse %></option>
+                        <option value="34">sloka 1</option>
+                        <option value="35">sloka 2</option>
+                        <option value="36">sloka 3</option>
+                        <option value="37">sloka 4</option>
+                        <option value="38">sloka 5</option>
+                        <!-- <option value="39">sloka 39</option>
+                        <option value="40">sloka 40</option> -->
+                    </select>
+                    <button  >Translate</button>
+                </form>
+            </div>
+            
+            <div class="slokabox">
+                 <div class="line"><%=data.line1 %></div>
+                 <div class="line"><%=data.line2 %></div>
+                 <div class="line"><%=data.line3 %></div>
+            </div>
+    
+            <div class="slokaaudio">
+                <input type="range" id="progress">
+                <div class="ctricn">
+                    <i class="fa-solid fa-pause"></i>
+                    <i class="fa-solid fa-play"></i>
+                </div>
+                <figure>
+                    <audio src="<%= data.audio %>" controls id="song"></audio>
+                </figure>
+            </div>
+           
+           
+    
+            <div class="slokasummary">
+                 <%=data.meaning %>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        
+    document.addEventListener("DOMContentLoaded", () => {
+        const progress = document.querySelector("#progress");
+        const song = document.querySelector("#song");
+        const ctricn = document.querySelector("#ctricn");
+
+        // Explicitly ensure audio is paused on load
+        song.pause();
+        ctricn.classList.remove("fa-pause");
+        ctricn.classList.add("fa-play");
+
+        song.onloadedmetadata = function () {
+            progress.max = song.duration;
+            progress.value = song.currentTime;
+        };
+
+        song.addEventListener("timeupdate", function () {
+            progress.value = song.currentTime;
+        });
+
+        function playpause() {
+            if (ctricn.classList.contains("fa-pause")) {
+                song.pause();
+                ctricn.classList.remove("fa-pause");
+                ctricn.classList.add("fa-play");
+            } else {
+                song.play();
+                ctricn.classList.remove("fa-play");
+                ctricn.classList.add("fa-pause");
+            }
+        }
+
+        ctricn.addEventListener("click", () => {
+            playpause();
+        });
+
+        progress.addEventListener("input", function () {
+            song.currentTime = progress.value;
+        });
+
+        progress.onchange = function () {
+            song.currentTime = progress.value;
+            if (song.paused) {
+                song.play();
+                ctricn.classList.remove("fa-play");
+                ctricn.classList.add("fa-pause");
+            }
+        };
+    });
+
+    </script>
+</div>
+</body>
+</html>

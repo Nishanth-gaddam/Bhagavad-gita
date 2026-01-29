@@ -1,0 +1,228 @@
+html{
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    margin-top: 0;
+    /* background-image: url("https://i.pinimg.com/736x/c9/64/27/c964276ffdf76868ec53fe9be4b3b47c.jpg"); */
+    /* background-image: url("https://i.pinimg.com/736x/1f/50/52/1f50522e6482d8b1e313a3ef0e1c3659.jpg"); */
+    /* background-image: url("https://i.pinimg.com/736x/3e/85/ff/3e85ff0461cb00e96ff8d5b2dd044a4b.jpg"); */
+    background-image: url("https://i.pinimg.com/1200x/39/dc/91/39dc91307d3c6057df5d8f9339f5da46.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body{
+  height: 100%;
+  overflow: hidden;
+}
+.title{
+    text-align: center;
+    line-height: 10px;
+    margin: 10px;
+}
+
+.title h1{
+  color: #F9E400;
+  font-weight: 800;
+}
+
+.title p{
+  color: #FFAF00;
+}
+
+.container{
+    width: 90%;
+    height: 90%;
+    margin: 2%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebox{
+    width: 20%;
+    height: 50%;
+    margin: 3px;
+    /* margin-top: 130px; */
+    padding: 5px;
+    position: relative;
+    box-shadow: 5px 5px 5px 5px rgb(14, 14, 14);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.sidebox img{
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     border-radius: 5px;
+}
+
+.sidebox .slokabtn{
+    margin: 0;
+  position: absolute;
+  top: 50%;
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+
+.mainbox{
+    width: 70%;
+    margin: 3px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    /* gap: 40px;
+    align-content: space-around; */
+    /* background-color: #ffd90064 ; */
+    background-color: #fbfbfb4c;
+    border-radius: 10px;
+    box-shadow: 5px 5px 5px 5px rgb(14, 14, 14);
+    font-size: 20px;
+}
+
+.mainbox div{
+  margin: 10px;
+  /* padding: 20px; */
+}
+.selection{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+}
+.slokabox{
+    text-align: center;
+    /* background-color: #e7d7ac8b; */
+    background-color: #d4f6ff53;
+    width:80%;
+    border-radius: 10px;
+    font-family: "deva";
+}
+
+.slokasummary{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    background-color: #d4f6ff54;
+    line-height: 40px;
+}
+
+
+button {
+  padding: 0.6em 2em;
+  border: none;
+  outline: none;
+  color: rgb(255, 255, 255);
+  /* background: #ffbe0b; */
+  background: #FFDDAE;
+  cursor: pointer;
+  position: relative;
+  z-index: 0;
+  border-radius: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+button:before {
+  content: "";
+  background: linear-gradient(
+    45deg,
+    #ff0000,
+    #ff7300,
+    #fffb00,
+    #48ff00,
+    #00ffd5,
+    #002bff,
+    #7a00ff,
+    #ff00c8,
+    #ff0000
+  );
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  background-size: 400%;
+  z-index: -1;
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  animation: glowing-button-85 20s linear infinite;
+  transition: opacity 0.3s ease-in-out;
+  border-radius: 10px;
+}
+
+@keyframes glowing-button-85 {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 400% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+button:after {
+  z-index: -1;
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  /* background:#ffbe0b; */
+  background-color: #fcf59694;
+  left: 0;
+  top: 0;
+  border-radius: 10px;
+}
+
+select{
+  border-radius: 5px;
+  /* background-color: #ceb991; */
+  background-color: #D4F6FF;
+  width: 100px;
+  height:30px;
+  text-align: center;
+}
+
+.slokasummary{
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+#progress{
+  width: 100%;
+  height: 2px;
+  -webkit-appearance: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  background-color: #D4F6FF;
+}
+
+#progress::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: black;
+  border-radius: 1px solid white;
+}
+
+.controls{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  cursor: pointer;
+}
